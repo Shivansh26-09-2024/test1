@@ -1,38 +1,263 @@
-.App {
-  text-align: center;
+:root {
+  --paper: #edf1ef;
+  --card: #f8faf9;
+  --ink: #0f2b2e;
+  --mute: #566b6d;
+  --line: #c9d3d0;
+  --leak: #0b7a9e;
+  --warn: #b4441f;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    16px/1.5 "Instrument Sans",
+    system-ui,
+    sans-serif;
+}
+h1,
+h2 {
+  font-family: "Bricolage Grotesque", "Instrument Sans", sans-serif;
+  line-height: 1.1;
+  margin: 0 0 8px;
+}
+h1 {
+  font-size: 44px;
+  letter-spacing: -0.02em;
+}
+h2 {
+  font-size: 24px;
+}
+p {
+  margin: 0 0 12px;
+}
+.wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 28px 16px 72px;
+}
+.wrap > section,
+.wrap > .card {
+  margin-top: 28px;
+}
+.lede {
+  max-width: 52ch;
+  color: var(--mute);
+}
+.muted {
+  color: var(--mute);
+  font-size: 14px;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 18px;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.gap h2 {
+  font-size: 30px;
 }
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.lab {
+  margin: 16px 0 6px;
+  font-size: 14px;
 }
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.bar {
   display: flex;
-  flex-direction: column;
+  height: 30px;
+}
+.bar span {
+  display: block;
+  height: 100%;
+}
+.solid {
+  background: var(--ink);
+}
+.hatch {
+  background: repeating-linear-gradient(
+    135deg,
+    var(--leak) 0 6px,
+    transparent 6px 11px
+  );
+  outline: 1.5px solid var(--leak);
+  outline-offset: -1.5px;
+}
+
+.tools,
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: end;
+}
+.tools {
+  margin-top: 24px;
+}
+button,
+.btn,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+button,
+.btn {
+  background: var(--card);
+  border: 1px solid var(--ink);
+  border-radius: 6px;
+  padding: 9px 14px;
+  cursor: pointer;
+  position: relative;
+}
+button.primary {
+  background: var(--ink);
+  color: var(--paper);
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+button.danger {
+  margin-top: 40px;
+  border-color: var(--warn);
+  color: var(--warn);
+  background: transparent;
+}
+button:focus-visible,
+.btn:focus-within,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--leak);
+  outline-offset: 2px;
+}
+.sr {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  cursor: pointer;
+}
+
+input,
+select {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 9px 10px;
+  min-width: 0;
+}
+label {
+  display: grid;
+  gap: 4px;
+  font-size: 14px;
+  flex: 1;
+}
+.form {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+}
+.check {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 16px;
+}
+.check input {
+  margin-top: 5px;
+}
+.msg {
+  margin-top: 14px;
+  color: var(--warn);
+}
+
+section h2 + .muted {
+  margin-top: 2px;
+}
+.list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.list > li {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.split {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.warn {
+  color: var(--warn);
+  white-space: nowrap;
+}
+.item {
+  display: grid;
+  gap: 6px;
+}
+.item.leak {
+  border-left: 3px solid var(--warn);
+  padding-left: 12px;
+}
+.top {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+.top span {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+.tag {
+  font-style: normal;
+  font-size: 12px;
+  border: 1px solid var(--leak);
+  color: var(--leak);
+  border-radius: 4px;
+  padding: 0 6px;
+}
+.item .row {
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
 }
-
-.App-link {
-  color: #61dafb;
+.item select {
+  flex: 0 0 auto;
+in-left: auto;
+  font-variant-numeric: tabular-nums;
 }
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.tag {
+  font-style: normal;
+  font-size: 12px;
+  border: 1px solid var(--leak);
+  color: var(--leak);
+  border-radius: 4px;
+  padding: 0 6px;
+}
+.item .row {
+  align-items: center;
+}
+.item select {
+  flex: 0 0 auto;
+in-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+.tag {
+  font-style: normal;
+  font-size: 12px;
+  border: 1px solid var(--leak);
+  color: var(--leak);
+  border-radius: 4px;
+  padding: 0 6px;
+}
+.item .row {
+  align-items: center;
+}
+.item select {
+  flex: 0 0 auto;
 }
